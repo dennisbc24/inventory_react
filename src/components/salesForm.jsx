@@ -441,7 +441,7 @@ const handleCostKey = (e) => {
         <label style={{display:'flex',gap:6,alignItems:'center',fontSize:13}}><input type="checkbox" checked={idUser===1} onChange={()=>setIdUser(1)} /> Dennis</label>
         <label style={{display:'flex',gap:6,alignItems:'center',fontSize:13}}><input type="checkbox" checked={idUser===2} onChange={()=>setIdUser(2)} /> Luz</label>
         {showMoreUsers && <label style={{display:'flex',gap:6,alignItems:'center',fontSize:13}}><input type="checkbox" checked={idUser===3} onChange={()=>setIdUser(3)} /> Miguel</label>}
-        <button type="button" onClick={()=>setShowMoreUsers(v=>!v)} style={{fontSize:11,background:'none',border:'none',color:'#2962FF',cursor:'pointer',padding:0,textAlign:'left'}}>{showMoreUsers ? '▲ ver menos' : '••• ver más'}</button>
+        <button type="button" onClick={()=>setShowMoreUsers(v=>!v)} style={{fontSize:11,background:'none',border:'none',color:'var(--brand-primary)',cursor:'pointer',padding:0,textAlign:'left',fontWeight:600}}>{showMoreUsers ? '▲ ver menos' : '••• ver más'}</button>
       </div>
       <div style={{display:'flex',flexDirection:'column',gap:6}}>
         <h3>Sucursal</h3>
@@ -453,7 +453,7 @@ const handleCostKey = (e) => {
           <label style={{display:'flex',gap:6,alignItems:'center',fontSize:13}}><input type="checkbox" checked={idBranch===5} onChange={()=>setIdBranch(5)} /> Los Nogales</label>
           <label style={{display:'flex',gap:6,alignItems:'center',fontSize:13}}><input type="checkbox" checked={idBranch===6} onChange={()=>setIdBranch(6)} /> Los Incas</label>
         </>}
-        <button type="button" onClick={()=>setShowMoreBranches(v=>!v)} style={{fontSize:11,background:'none',border:'none',color:'#2962FF',cursor:'pointer',padding:0,textAlign:'left'}}>{showMoreBranches ? '▲ ver menos' : '••• ver más'}</button>
+        <button type="button" onClick={()=>setShowMoreBranches(v=>!v)} style={{fontSize:11,background:'none',border:'none',color:'var(--brand-primary)',cursor:'pointer',padding:0,textAlign:'left',fontWeight:600}}>{showMoreBranches ? '▲ ver menos' : '••• ver más'}</button>
       </div>
       </div>
       <div className="summarySell">

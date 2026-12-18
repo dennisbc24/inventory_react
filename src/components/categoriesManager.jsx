@@ -203,7 +203,7 @@ export const CategoriesManager = ({ urlBase }) => {
                 <td style={{padding:8,display:'flex',gap:6,flexWrap:'wrap'}}>
                   {editId===c.id_category ? (
                     <>
-                      <button onClick={handlePatch} style={{background:'#16a34a',color:'white',borderRadius:12,padding:'4px 10px'}}>Guardar</button>
+                      <button onClick={handlePatch} style={{background:'var(--brand-primary)',color:'var(--brand-primary-text)',border:'none',borderRadius:10,padding:'5px 12px',fontWeight:700,cursor:'pointer'}}>Guardar</button>
                       <button onClick={()=>setEditId(null)} style={{background:'#ddd',borderRadius:12,padding:'4px 10px'}}>Cancelar</button>
                     </>
                   ) : (

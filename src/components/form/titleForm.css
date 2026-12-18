@@ -1,6 +1,9 @@
-.title_form{
-        
-    text-align: center;
-    font-family: cursive;
-    
+.title_form {
+  text-align: center;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+  color: var(--card-text);
+  margin: 8px 0 14px;
 }

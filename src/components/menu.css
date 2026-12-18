@@ -1,93 +1,184 @@
-
-.boton-menu{
-	display: none;
+.app_header {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
 }
 
-.boton-check{
-	justify-content: space-around;
-	width: 125px;
-	order: 2;
-	cursor: pointer;
-	align-items: center;
-    display: flex;
-}
-.boton-check p{
-	font-size: 1.2rem;
-    color: white;
-    text-transform: uppercase;
-    margin: 0 7px 0 0;
-}
-.boton-check .boton_open{
-	height: 20px;
-}
-.boton-check .boton_close{
-	width:  20px;
-}
-header{
-  
-background: linear-gradient(90deg, var(--persian-blue-600) 0%, var(--persian-blue-950)  67%, var(--persian-blue-900)) ;
-	height: 35px;
-	padding: 5px 9px 0 6px;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
+.app_brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--card-text);
 }
 
-.caja-logo{
-	order: 1;
-	display: flex;
-    align-items: center;
+.app_brand_mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--brand-primary);
+  color: var(--brand-primary-text);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
 }
 
-.caja-logo a{
-	
-    font-size: 1.8rem;
-    color: white;
-    font-weight: 500;
-    font-family: "Roboto", sans-serif;
-    text-transform: uppercase;
+.app_brand_text strong {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.1;
+  color: var(--card-text);
 }
 
-.logito{
-	height: 30px;
-	margin: 0px 10px;
-}
-header .caja_pestañas{
-	width: 50vw;
-	border-radius: 0 0 0 8px;
-	display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 3% 0%;
-    position: fixed;
-	height: auto;
-    top: 38px;
-	transition: .5s;
-}
-header .caja_pestañas .pestaña{
-	font-size: 1.6rem;
-	text-align: center;
-	
+.app_brand_text span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
 }
 
-header .caja_pestañas .pestaña .pestana_a{
-	color: white;
+.app_header_actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-
-.dropDown{
-	margin-left: -22px;
-	display: flex;
-    flex-direction: column;
-	align-items: flex-start;
-	width: 50vw;
-	
+.app_role_badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  border: 1px solid var(--card-border);
 }
 
-.dropDownClose{
-	display: none;
+.app_menu_btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: var(--surface-soft);
+  color: var(--card-text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.dropDown_a{
-	width: 50vw;
+.app_menu_btn:hover {
+  border-color: var(--brand-primary);
+}
+
+/* Slide-out drawer */
+.app_drawer_backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 13, 13, 0.5);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.app_drawer_backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.app_drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 82vw;
+  max-width: 320px;
+  background: var(--card-bg);
+  border-left: 1px solid var(--card-border);
+  z-index: 210;
+  transform: translateX(100%);
+  transition: transform 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+}
+
+.app_drawer.open {
+  transform: translateX(0);
+}
+
+.app_drawer_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.app_drawer_head h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--card-text);
+}
+
+.app_drawer_body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.app_drawer_group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app_drawer_group h4 {
+  margin: 0 0 4px;
+  padding: 0 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.app_drawer_link {
+  display: block;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--card-text);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.app_drawer_link:hover {
+  background: var(--surface-soft);
+  color: var(--brand-primary);
+}
+
+.app_drawer_link.home {
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+/* Legacy classes kept for compatibility */
+.dropDownClose {
+  display: none;
 }

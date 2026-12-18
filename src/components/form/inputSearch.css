@@ -1,52 +1,76 @@
-
-.parrafoForm, .selectSimple, .inputSimple{
-    display: flex;
-    flex-direction:column;
-    align-items: center;
-    height: 25px;
-    
-    margin-bottom: 40px;
-}
-.only_select, .only_input{
-    border-radius: 5px;
-    border: solid var(--persian-blue-400) 2px;
-    color: var(--persian-blue-700);
-    font-weight: 600;
-    
-}
-.dropDown{
-    background-color: var(--persian-blue-900);
-    color: white;
-    width: 30vw;
-}
-.caja_pestañas{
-    color: white;
-    background: linear-gradient(90deg, var(--persian-blue-600) 0%, var(--persian-blue-950)  67%, var(--persian-blue-900)) ;
-
-}
-.pestaña{
-    width: 30vw;
-    
-    text-transform: uppercase;
+.parrafoForm,
+.selectSimple,
+.inputSimple {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 16px;
 }
 
-.dropDown_a{
-        color: white;
-        font-size: large;
-        text-transform: capitalize;
-}
-.big_input_search{
-    border-radius: 5px;
-    margin-bottom: -40px;
+.only_select,
+.only_input {
+  border-radius: 8px;
+  border: 1.5px solid var(--card-border);
+  background-color: var(--card-bg);
+  color: var(--card-text);
+  font-weight: 600;
+  padding: 7px 10px;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.button_save{
+.only_select:focus,
+.only_input:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 2px var(--brand-primary-soft);
+}
 
-    background-color: var(--persian-blue-700);
-    color: var(--persian-blue-50);
-    border-radius: 0.5rem;
-    cursor: pointer;
-    border: solid var(--persian-blue-700) 0.1px;
-    
-    padding: 7px;
+.dropDown {
+  background-color: var(--card-bg);
+  color: var(--card-text);
+  width: 30vw;
+}
+
+.caja_pestañas {
+  color: var(--card-text);
+  background-color: var(--card-bg);
+  border-left: 1px solid var(--card-border);
+}
+
+.pestaña {
+  width: 30vw;
+  text-transform: uppercase;
+}
+
+.dropDown_a {
+  color: var(--card-text);
+  font-size: 0.95rem;
+  text-transform: capitalize;
+}
+
+.big_input_search {
+  border-radius: 8px;
+}
+
+.button_save {
+  background-color: var(--brand-primary);
+  color: var(--brand-primary-text);
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid var(--brand-primary);
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.button_save:hover {
+  background-color: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+}
+
+.button_save:active {
+  transform: translateY(1px);
 }

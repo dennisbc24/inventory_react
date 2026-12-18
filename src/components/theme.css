@@ -1,40 +1,73 @@
-:root{
-	--color-third: white;
-	--color-fourth: #484C4D;
-	--dark-text: white;
-	--ligth-text: white;
-  --persian-blue-50: #f0f5fe;
-  --persian-blue-100: #dde8fc;
-  --persian-blue-200:#c2d7fb ;
-  --persian-blue-300: #98bff8;
-  --persian-blue-400: #689df2;
-  --persian-blue-500: #447aed;
-  --persian-blue-600: #2f5ce1;
-  --persian-blue-700: #284bd7;
-  --persian-blue-800: #253ca8;
-  --persian-blue-900: #233785;
-  --persian-blue-950: #1a2451;
+:root {
+  --color-third: #ffffff;
+  --color-fourth: #6b5b53;
+  --dark-text: #ffffff;
+  --ligth-text: #ffffff;
 
-  --color-success: #16a34a;
-  --color-danger: #dc2626;
-  --color-invalid-bg: #fee2e2;
-  --color-hover: rgba(255, 255, 255, 0.25);
+  /* Remap legacy --persian-blue-* ramp to Cobre & Carbón for full-app consistency */
+  --persian-blue-50: #fbeee6;
+  --persian-blue-100: #f3eae3;
+  --persian-blue-200: #e5d8ce;
+  --persian-blue-300: #e8d8cd;
+  --persian-blue-400: #d98d62;
+  --persian-blue-500: #d95525;
+  --persian-blue-600: #c85220;
+  --persian-blue-700: #bf571b;
+  --persian-blue-800: #261c18;
+  --persian-blue-900: #261c18;
+  --persian-blue-950: #0d0d0d;
 
+  --color-success: #1b8a5a;
+  --color-success-soft: #e6f5ee;
+  --color-danger: #b83b32;
+  --color-invalid-bg: #fbeae8;
+  --color-hover: rgba(38, 28, 24, 0.06);
+
+  /* Paleta Cobre & Carbón (claro) */
+  --app-bg: #f8f5f1;
   --card-bg: #ffffff;
-  --card-text: #444444;
-  --chart-grid: #f0f0f0;
-  --chart-text: #666666;
+  --surface-soft: #f3eae3;
+  --table-row-alt: #f7f2ed;
+  --table-row-hover: #fbeee6;
+  --table-header-bg: #261c18;
+  --table-header-text: #f7f1eb;
+  --card-border: #e5d8ce;
+  --card-text: #261c18;
+  --text-muted: #6b5b53;
+  --card-shadow: 0 2px 12px rgba(13, 13, 13, 0.07);
+  --shadow-lg: 0 12px 32px rgba(13, 13, 13, 0.16);
+
+  --brand-primary: #bf571b;
+  --brand-primary-hover: #d95525;
+  --brand-primary-soft: #fbeee6;
+  --brand-primary-text: #ffffff;
+
+  --accent-transfer: #3e7087;
+  --accent-transfer-soft: #e9f2f6;
+  --accent-expense: #b83b32;
+  --accent-expense-soft: #fbeae8;
+  --accent-shopping: #b88218;
+  --accent-shopping-soft: #fcf4df;
+  --accent-shopping-border: #ebd194;
+
+  --chart-grid: #ece1d8;
+  --chart-text: #6b5b53;
+  --chart-y0: #d95525;
+  --chart-y1: #3e7087;
+  --chart-y2: #c28d1f;
 }
 
-.divForm{
+.divForm {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 10px;
-  padding: 0 10px;
+  padding: 14px 16px;
   box-sizing: border-box;
   max-width: 100%;
-  margin-bottom: 15px;
+  margin-bottom: 16px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
 }
-
-

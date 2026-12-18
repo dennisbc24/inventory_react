@@ -2,7 +2,6 @@ import { useState, useEffect, useContext } from 'react'
 
 import {MainMenu} from './menuDespelgable.jsx'
 import { Route, Routes } from "react-router-dom";
-import { ButtonSave} from "./form/inputSearch";
 
 import {SelesForm} from "./salesForm.jsx";
 import {NewProduct} from "./newProduct.jsx";
@@ -46,22 +45,26 @@ export function App(){
     const {urlGlobal} = useContext(ContextGlobal)
     const [user, setUser] = useState(null)
 
-    const login = (user) =>{setUser(user)}
+    const login = (loggedUser) => {
+        setUser(loggedUser)
+        setUsuario(loggedUser?.user || loggedUser)
+    }
     const logout = () => {
         window.localStorage.removeItem('loggedAppUser')
         setUser(null)
+        setUsuario({ role: "viewer" })
     }
     const {setUsuario} = useContext(ContextUser)
 
 useEffect(()=>{
     const loggedUserJSON = window.localStorage.getItem('loggedAppUser')
     if(loggedUserJSON){
-        setUser(JSON.parse(loggedUserJSON))
-        setUsuario(JSON.parse(loggedUserJSON))
-        
+        const parsed = JSON.parse(loggedUserJSON)
+        setUser(parsed)
+        setUsuario(parsed?.user || parsed)
     }
 
-}, [])
+}, [setUsuario])
 
 
     return(
@@ -71,8 +74,7 @@ useEffect(()=>{
     <Route path='/' element={  user 
             ?  <>
                 <MainMenu/> 
-                <ButtonSave titulo={'Cerrar Sesión'} func={logout} />
-                <Landing/> {/* <SelesForm urlBase={urlGlobal}/> */}    
+                <Landing onLogout={logout}/>
                </>     
             :  <Login urlBase={urlGlobal} inicio={login}/>
      }/>

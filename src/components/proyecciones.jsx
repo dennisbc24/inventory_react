@@ -799,8 +799,8 @@ export function Proyecciones({ urlBase }) {
                     >
                       <defs>
                         <linearGradient id="proyeccionesP80" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#2f5ce1" stopOpacity={0.3} />
-                          <stop offset="95%" stopColor="#2f5ce1" stopOpacity={0} />
+                          <stop offset="5%" stopColor="var(--chart-y1)" stopOpacity={0.28} />
+                          <stop offset="95%" stopColor="var(--chart-y1)" stopOpacity={0} />
                         </linearGradient>
                       </defs>
                       <CartesianGrid
@@ -850,7 +850,7 @@ export function Proyecciones({ urlBase }) {
                         type="monotone"
                         dataKey="p80"
                         name="P80"
-                        stroke="#2f5ce1"
+                        stroke="var(--chart-y1)"
                         strokeWidth={2}
                         fillOpacity={1}
                         fill="url(#proyeccionesP80)"
@@ -860,7 +860,7 @@ export function Proyecciones({ urlBase }) {
                         type="monotone"
                         dataKey="p50"
                         name="P50"
-                        stroke="#16a34a"
+                        stroke="var(--chart-y0)"
                         strokeWidth={2}
                         dot={false}
                       />
@@ -879,7 +879,7 @@ export function Proyecciones({ urlBase }) {
                         type="monotone"
                         dataKey="stock"
                         name="Stock proyectado"
-                        stroke="#f59e0b"
+                        stroke="var(--chart-y2)"
                         strokeWidth={2}
                         dot={false}
                         connectNulls

@@ -1,18 +1,52 @@
-.box{
-display: flex;
-flex-direction: column;
-align-items: center;
-height: 70vh;
-justify-content: center;
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 75vh;
+  justify-content: center;
+  padding: 20px;
 }
 
-.login{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+  padding: 24px 22px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+  box-sizing: border-box;
 }
 
-/* input{
-    width: -webkit-fill-available;
-} */
+.login input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--card-border);
+  background-color: var(--app-bg);
+  color: var(--card-text);
+  font-size: 0.95rem;
+}
 
+.login input:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 2px var(--brand-primary-soft);
+}
+
+.login button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background-color: var(--brand-primary);
+  color: var(--brand-primary-text);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.login button:hover {
+  background-color: var(--brand-primary-hover);
+}

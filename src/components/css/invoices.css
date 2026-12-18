@@ -1,12 +1,11 @@
 .invoice_month {
-  padding: 0 10px;
+  padding: 0 4px;
 }
 
 .invoice_summary {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 0 10px;
   margin: 12px 0;
 }
 
@@ -15,25 +14,27 @@
   flex-direction: column;
   gap: 4px;
   min-width: 170px;
-  padding: 12px 16px;
-  border: 1px solid var(--persian-blue-200);
-  border-radius: 12px;
-  background: var(--persian-blue-50);
-  color: var(--color-fourth);
+  padding: 14px 16px;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  color: var(--text-muted);
 }
 
 .invoice_summary_card span {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 
 .invoice_summary_card strong {
   font-size: 1.25rem;
-  color: var(--persian-blue-800);
+  color: var(--card-text);
 }
 
 .invoice_summary_card small {
-  font-size: 0.72rem;
-  opacity: 0.8;
+  font-size: 0.74rem;
+  opacity: 0.85;
 }
 
 .invoice_summary_card--danger {
@@ -47,9 +48,10 @@
 
 .invoice_bar {
   height: 10px;
-  margin: 0 10px 16px;
+  margin: 0 0 16px;
   border-radius: 999px;
-  background: var(--persian-blue-100);
+  background: var(--surface-soft);
+  border: 1px solid var(--card-border);
   overflow: hidden;
 }
 
@@ -57,7 +59,7 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: var(--color-success);
+  background: var(--brand-primary);
   transition: width 0.2s ease;
 }
 
@@ -87,19 +89,20 @@
   margin: 0;
   font-size: 0.95rem;
   width: 130px;
+  color: var(--card-text);
 }
 
 .invoice_amount_pen p {
   margin: 0;
   font-size: 1.15rem;
-  font-weight: bold;
-  color: var(--color-success);
+  font-weight: 800;
+  color: var(--brand-primary);
 }
 
 .invoice_hint {
-  margin: 0 10px 10px;
+  margin: 0 4px 10px;
   font-size: 0.85rem;
-  opacity: 0.85;
+  color: var(--text-muted);
 }
 
 .invoice_actions {
@@ -111,14 +114,16 @@
 .invoice_actions button {
   padding: 5px 10px;
   border-radius: 8px;
-  border: 1px solid var(--persian-blue-300);
-  background: var(--persian-blue-50);
-  color: var(--persian-blue-800);
+  border: 1px solid var(--card-border);
+  background: var(--surface-soft);
+  color: var(--card-text);
+  font-weight: 600;
   cursor: pointer;
 }
 
 .invoice_actions button:hover {
-  background: var(--persian-blue-100);
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
 }
 
 .invoice_actions .invoice_delete {

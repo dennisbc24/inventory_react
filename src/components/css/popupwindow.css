@@ -1,71 +1,89 @@
-.title_popupwindow{
-    font-size: 1.5em;
-    font-weight: bold;
-    }
-.popup_frame{
-    align-items: center;
-    flex-direction: column;
-    padding: 10px;
-    border-radius: 10px;
-    width: 77%;
-    margin: 10%;
-    display: flex;
-    position: fixed;
-    inset: 0;
-    background-color: rgb(251, 251, 251);
-    box-shadow: 7px 9px 41px 6px rgba(0,0,0,0.75);
-    gap: 10px;
-    overflow-y: auto;
+.title_popupwindow {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--card-text);
+  text-align: center;
 }
 
-.popup_frame img{
-    box-shadow: 7px 9px 41px 6px rgba(0,0,0,0.75);
-
-    width: 50%;
-    border-radius: 10px;
+.popup_frame {
+  align-items: center;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: 18px;
+  width: 84%;
+  max-width: 560px;
+  max-height: 86vh;
+  margin: auto;
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background-color: var(--card-bg);
+  color: var(--card-text);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-lg);
+  gap: 12px;
+  overflow-y: auto;
+  box-sizing: border-box;
 }
 
-.popup_frame button{
-    background-color: var(--color-success);
-    font-weight: bold;
-    font-size-adjust: initial;
-    padding: 5px;
-    border-radius: 10px;
-    color: white;
-    border: none;
-}
-.popup_frame .closeButton{
-    background-color: rgb(190, 189, 189);
-    align-self:flex-end;
+.popup_frame img {
+  max-width: 65%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background-color: var(--surface-soft);
 }
 
-.product_modal_fields{
-    width: 100%;
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    overflow-y: auto;
+.popup_frame button {
+  background-color: var(--brand-primary);
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: var(--brand-primary-text);
+  border: none;
+  cursor: pointer;
 }
 
-.product_modal_field{
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    background-color: rgba(0, 0, 0, 0.04);
-    font-size: 0.95em;
-    min-width: 0;
+.popup_frame .closeButton {
+  background-color: var(--surface-soft);
+  color: var(--card-text);
+  border: 1px solid var(--card-border);
+  align-self: flex-end;
+  padding: 6px 12px;
 }
 
-.product_modal_field strong{
-    text-transform: capitalize;
-    flex-shrink: 0;
+.product_modal_fields {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
 }
 
-.product_modal_field span{
-    text-align: right;
-    overflow-wrap: anywhere;
+.product_modal_field {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: var(--surface-soft);
+  font-size: 0.92rem;
+  min-width: 0;
+  color: var(--card-text);
+}
+
+.product_modal_field strong {
+  text-transform: capitalize;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.product_modal_field span {
+  text-align: right;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }

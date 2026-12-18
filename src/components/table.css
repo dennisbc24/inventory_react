@@ -1,34 +1,75 @@
+.result {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+  box-sizing: border-box;
+}
+
+.result table,
+.infoTable,
+.selectedProductTable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.infoTable {
+  min-width: 700px;
+}
+
 .table_header,
-.table_header tr{
-    background-color: var(--persian-blue-800);
-}
-.table_header th{
-    background-color: var(--persian-blue-800);
-    color: #ffffff;
-    padding: 8px 10px;
-    text-align: left;
-    white-space: nowrap;
+.table_header tr {
+  background-color: var(--table-header-bg);
 }
 
-.table_body{
-    color: var(--persian-blue-800) ;
-    font-weight: 500;
+.table_header th {
+  background-color: var(--table-header-bg);
+  color: var(--table-header-text);
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--card-border);
 }
 
-.result{
-    width: 100%;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
+.table_body {
+  color: var(--card-text);
+  font-weight: 500;
 }
 
-.infoTable{
-    min-width: 700px;
+.table_body tr,
+tbody tr {
+  background-color: var(--card-bg);
+  color: var(--card-text);
+  transition: background-color 0.12s ease;
 }
 
-td{
-    padding-left: 8px;
+tr:nth-child(even) {
+  color: var(--card-text);
+  background-color: var(--table-row-alt);
 }
-tr:nth-child(even){
-    color: var(--persian-blue-950);
-    background-color: var(--persian-blue-300);
+
+tbody tr:hover {
+  background-color: var(--table-row-hover);
+}
+
+td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--card-border);
+  color: var(--card-text);
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.result img {
+  border-radius: 8px;
 }

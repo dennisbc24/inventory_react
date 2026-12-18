@@ -1,146 +1,165 @@
 [data-theme="obsidian"] {
-  --card-bg: #161c2f;
-  --card-text: #e7ecf8;
-  --chart-grid: #262f4a;
-  --chart-text: #8f9bbd;
-  --color-invalid-bg: #3a1f2a;
-  --color-hover: rgba(255, 255, 255, 0.06);
+  --color-fourth: #c9b9ad;
+  --color-success: #34bd88;
+  --color-success-soft: rgba(52, 189, 136, 0.16);
+  --color-danger: #ee7a70;
+  --color-invalid-bg: #3b201c;
+  --color-hover: rgba(247, 241, 235, 0.08);
+
+  --persian-blue-50: rgba(217, 85, 37, 0.16);
+  --persian-blue-100: #262514;
+  --persian-blue-200: #3d322a;
+  --persian-blue-300: #4d3e34;
+  --persian-blue-400: #d95525;
+  --persian-blue-500: #d95525;
+  --persian-blue-600: #e56a3b;
+  --persian-blue-700: #d95525;
+  --persian-blue-800: #262514;
+  --persian-blue-900: #f7f1eb;
+  --persian-blue-950: #f7f1eb;
+
+  --app-bg: #0d0d0d;
+  --card-bg: #261c18;
+  --surface-soft: #262514;
+  --table-row-alt: #1f1714;
+  --table-row-hover: #332620;
+  --table-header-bg: #262514;
+  --table-header-text: #f7f1eb;
+  --card-border: #3d322a;
+  --card-text: #f7f1eb;
+  --text-muted: #c9b9ad;
+  --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.65);
+
+  --brand-primary: #d95525;
+  --brand-primary-hover: #e56a3b;
+  --brand-primary-soft: rgba(217, 85, 37, 0.18);
+  --brand-primary-text: #ffffff;
+
+  --accent-transfer: #6ea8c4;
+  --accent-transfer-soft: rgba(110, 168, 196, 0.16);
+  --accent-expense: #ee7a70;
+  --accent-expense-soft: rgba(238, 122, 112, 0.16);
+  --accent-shopping: #e8b84b;
+  --accent-shopping-soft: rgba(232, 184, 75, 0.16);
+  --accent-shopping-border: rgba(232, 184, 75, 0.42);
+
+  --chart-grid: #3b312a;
+  --chart-text: #c9b9ad;
+  --chart-y0: #d95525;
+  --chart-y1: #6ea8c4;
+  --chart-y2: #e8b84b;
 }
 
 [data-theme="obsidian"] body {
-  background-color: #0e1324;
-  color: #e7ecf8;
+  background-color: #0d0d0d;
+  color: #f7f1eb;
 }
 
 [data-theme="obsidian"] a {
-  color: #a5b4fc;
+  color: #f0a87c;
 }
 
-[data-theme="obsidian"] header,
-[data-theme="obsidian"] .caja_pestañas,
-[data-theme="obsidian"] .dropDown {
-  background: linear-gradient(90deg, #232c4a 0%, #10162b 67%, #1a2240);
-}
-
+[data-theme="obsidian"] .home_card,
 [data-theme="obsidian"] .sumaries_products_home,
 [data-theme="obsidian"] .sumaries_home_card,
 [data-theme="obsidian"] footer {
-  background-color: #161c2f;
-  border-color: #232c44;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-}
-
-[data-theme="obsidian"] .home_card {
-  color: #e7ecf8;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-}
-
-[data-theme="obsidian"] .home_card_content h3,
-[data-theme="obsidian"] .sumaries_products_home h3,
-[data-theme="obsidian"] .sumaries_home_card h3 {
-  color: #e7ecf8;
-}
-
-[data-theme="obsidian"] .home_card_content p,
-[data-theme="obsidian"] .sumaries_products_home p,
-[data-theme="obsidian"] .sumaries_home_card p,
-[data-theme="obsidian"] footer .footer_card p {
-  color: #9aa6c3;
+  background-color: var(--card-bg);
+  border-color: var(--card-border);
+  box-shadow: var(--card-shadow);
 }
 
 [data-theme="obsidian"] tr {
-  background-color: #161c2f;
-  color: #e7ecf8;
+  background-color: var(--card-bg);
+  color: var(--card-text);
 }
 
 [data-theme="obsidian"] tr:nth-child(even) {
-  background-color: #1b2336;
-  color: #e7ecf8;
+  background-color: var(--table-row-alt);
+  color: var(--card-text);
 }
 
 [data-theme="obsidian"] .table_body {
-  color: #e7ecf8;
+  color: var(--card-text);
 }
 
 [data-theme="obsidian"] .table_header,
-[data-theme="obsidian"] .table_header tr {
-  background-color: #232c4a;
-}
-
+[data-theme="obsidian"] .table_header tr,
 [data-theme="obsidian"] .table_header th {
-  background-color: #232c4a;
-  color: #e7ecf8;
+  background-color: var(--table-header-bg);
+  color: var(--table-header-text);
 }
 
 [data-theme="obsidian"] input,
-[data-theme="obsidian"] select {
-  background-color: #12182b;
-  color: #e7ecf8;
-  border-color: #2b3550;
+[data-theme="obsidian"] select,
+[data-theme="obsidian"] textarea {
+  background-color: #181210;
+  color: var(--card-text);
+  border-color: var(--card-border);
 }
 
 [data-theme="obsidian"] input:focus,
-[data-theme="obsidian"] select:focus {
-  border-color: #6d7cff;
-  outline: 1px solid #6d7cff;
+[data-theme="obsidian"] select:focus,
+[data-theme="obsidian"] textarea:focus {
+  border-color: var(--brand-primary);
+  outline: 1px solid var(--brand-primary);
 }
 
-[data-theme="obsidian"] input::placeholder {
-  color: #5f6c8f;
+[data-theme="obsidian"] input::placeholder,
+[data-theme="obsidian"] textarea::placeholder {
+  color: #8f7f73;
 }
 
 [data-theme="obsidian"] select option {
-  background-color: #161c2f;
-  color: #e7ecf8;
+  background-color: var(--card-bg);
+  color: var(--card-text);
 }
 
 [data-theme="obsidian"] .only_input,
 [data-theme="obsidian"] .only_select {
-  background-color: #12182b;
-  color: #cdd6f0;
-  border-color: #46537e;
-}
-
-[data-theme="obsidian"] .dataSell input {
-  border-color: #2b3550;
+  background-color: #181210;
+  color: var(--card-text);
+  border-color: #4d3e34;
 }
 
 [data-theme="obsidian"] .registrationDate:invalid,
 [data-theme="obsidian"] .only_input:invalid {
-  background-color: #3a1f2a;
-  border-color: #f87171;
+  background-color: var(--color-invalid-bg);
+  border-color: var(--color-danger);
 }
 
 [data-theme="obsidian"] .button_save {
-  background-color: #4f5ff0;
-  border-color: #4f5ff0;
-  color: #ffffff;
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 
 [data-theme="obsidian"] .popup_frame {
-  background-color: #161c2f;
-  color: #e7ecf8;
+  background-color: var(--card-bg);
+  border-color: var(--card-border);
+  color: var(--card-text);
 }
 
 [data-theme="obsidian"] .popup_frame .closeButton {
-  background-color: #262f4a;
-  color: #cdd6f0;
+  background-color: var(--surface-soft);
+  color: var(--card-text);
 }
 
 [data-theme="obsidian"] .suggestions_lu {
-  background-color: #1b2336;
+  background-color: var(--surface-soft);
+  border-color: var(--card-border);
 }
 
 [data-theme="obsidian"] h1,
 [data-theme="obsidian"] h2,
 [data-theme="obsidian"] h3,
 [data-theme="obsidian"] p {
-  color: #e7ecf8;
+  color: var(--card-text);
 }
 
 [data-theme="obsidian"] .unitPrice,
 [data-theme="obsidian"] .title_product {
-  color: #9aa6c3;
+  color: var(--text-muted);
 }
 
 [data-theme="obsidian"] ::-webkit-scrollbar {
@@ -149,7 +168,7 @@
 }
 
 [data-theme="obsidian"] ::-webkit-scrollbar-thumb {
-  background: #2b3550;
+  background: #3d322a;
   border-radius: 6px;
 }
 
