@@ -7,6 +7,7 @@ import "./css/compactForm.css";
 import { TitleForm } from "./form/titleForm.jsx";
 import noImagen from "./img/no_imagen.png";
 import imageCompression from "browser-image-compression";
+import { ImageEditorModal } from "./form/ImageEditorModal.jsx";
 
 export const UpdateProductForm = ({urlBase}) => {
   const [query, setQuery] = useState("");
@@ -27,6 +28,7 @@ export const UpdateProductForm = ({urlBase}) => {
   const [attributes, setAttributes] = useState({});
   const [photo, setPhoto] = useState(null);
   const [fileKey, setFileKey] = useState(0);
+  const [editorFile, setEditorFile] = useState(null);
 
   useEffect(() => {
     // Simula la carga de todos los productos al inicio
@@ -97,7 +99,7 @@ export const UpdateProductForm = ({urlBase}) => {
       alert(sendData.data);
       // limpiar para evitar repetir
       setQuery(''); setSuggestions([]); setProduct([]); setId_Product(''); setShow(false);
-      setName(''); setCost(0); setSugested_price(''); setWholesale_price(''); setFk_category(''); setCategoriaObj({name:'',id_category:''}); setProveedorObj({name:'',id_supplier:''}); setIsOnline(false); setIsDiscontinued(false); setAttributes({}); setPhoto(null); setFileKey(k=>k+1);
+      setName(''); setCost(0); setSugested_price(''); setWholesale_price(''); setFk_category(''); setCategoriaObj({name:'',id_category:''}); setProveedorObj({name:'',id_supplier:''}); setIsOnline(false); setIsDiscontinued(false); setAttributes({}); setPhoto(null); setFileKey(k=>k+1); setEditorFile(null);
       const form = document.querySelector('form'); if(form) form.reset();
       
     } catch (error) {
@@ -109,7 +111,7 @@ export const UpdateProductForm = ({urlBase}) => {
   const handleChange = (e) => {setQuery(e.target.value)}
   const handleClear = () => {
     setQuery(''); setSuggestions([]); setProduct([]); setId_Product(''); setShow(false);
-    setName(''); setCost(0); setSugested_price(''); setWholesale_price(''); setFk_category(''); setCategoriaObj({name:'',id_category:''}); setProveedorObj({name:'',id_supplier:''}); setIsOnline(false); setIsDiscontinued(false); setAttributes({}); setPhoto(null); setFileKey(k=>k+1);
+    setName(''); setCost(0); setSugested_price(''); setWholesale_price(''); setFk_category(''); setCategoriaObj({name:'',id_category:''}); setProveedorObj({name:'',id_supplier:''}); setIsOnline(false); setIsDiscontinued(false); setAttributes({}); setPhoto(null); setFileKey(k=>k+1); setEditorFile(null);
     const form = document.querySelector('form'); if(form) form.reset();
   };
   const handleCost = (e) => setCost(e.target.value)
@@ -154,25 +156,38 @@ export const UpdateProductForm = ({urlBase}) => {
       });
     };
 
-   const handleInputFileChange = async (e) => {
+   const handleInputFileChange = (e) => {
       const img = e.target.files[0];
-       if (img) {
-         const options = {
-           maxSizeMB: 1, // Tamaño máximo en MB
-           maxWidthOrHeight: 700, // Máximo en píxeles
-           useWebWorker: true,
-         };
-         try {
-           const compressedFile = await imageCompression(img, options);
-           setPhoto(compressedFile);
-         } catch (error) {
-          console.error("Error al comprimir la imagen", error);
-       }
-       }
-
-
-      //setPhoto(img);  
+      if (!img) return;
+      if (!img.type.startsWith('image/')) {
+        alert('Selecciona un archivo de imagen');
+        setFileKey(k=>k+1);
+        return;
+      }
+      setEditorFile(img);
      };
+
+   const handleEditorCancel = () => {
+     setEditorFile(null);
+     setFileKey(k=>k+1);
+   };
+
+   const handleEditorConfirm = async (editedFile) => {
+     const options = {
+       maxSizeMB: 1, // Tamaño máximo en MB
+       maxWidthOrHeight: 700, // Máximo en píxeles
+       useWebWorker: true,
+     };
+     try {
+       const compressedFile = await imageCompression(editedFile, options);
+       setPhoto(compressedFile);
+     } catch (error) {
+       console.error("Error al comprimir la imagen", error);
+       setPhoto(editedFile);
+     }
+     setEditorFile(null);
+     setFileKey(k=>k+1);
+   };
    
   return (
     <>
@@ -227,6 +242,14 @@ export const UpdateProductForm = ({urlBase}) => {
 
       </form> : <></>
       }</>}
+      {editorFile && (
+        <ImageEditorModal
+          file={editorFile}
+          title="Editar imagen del producto"
+          onCancel={handleEditorCancel}
+          onConfirm={handleEditorConfirm}
+        />
+      )}
       
       
       

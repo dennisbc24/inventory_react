@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import {  InputSimple, ParrafoInput, SearchInput} from "./form/inputSearch";
 import { AttributesEditor } from "./form/AttributesEditor.jsx";
 import imageCompression from "browser-image-compression";
+import { ImageEditorModal } from "./form/ImageEditorModal.jsx";
 import "./salesForm.css";
 import "./css/newProduct.css";
 import "./css/compactForm.css";
@@ -34,29 +35,46 @@ export const NewProduct = ({urlBase}) => {
 
   const [photo, setPhoto] = useState(null);
   const [fileKey, setFileKey] = useState(0);
+  const [editorFile, setEditorFile] = useState(null);
  
   const handleName = ({ target: { value } }) => { setName(value)};
   const handleCost = ({ target: { value } }) => { setCost(parseFloat(value))};
   const handlePUnit = ({ target: { value } }) => { setList_price(parseFloat(value))};
   const handlePMayor = ({ target: { value } }) => { setLowest_price(parseFloat(value))};
 
-  const handleInputFileChange = async (e) => {
+  const handleInputFileChange = (e) => {
     const img = e.target.files[0];
     if (!img) return;
+    if (!img.type.startsWith('image/')) {
+      alert('Selecciona un archivo de imagen');
+      setFileKey(k=>k+1);
+      return;
+    }
+    setEditorFile(img);
+  };
+
+  const handleEditorCancel = () => {
+    setEditorFile(null);
+    setFileKey(k=>k+1);
+  };
+
+  const handleEditorConfirm = async (editedFile) => {
     const options = { maxSizeMB: 1, maxWidthOrHeight: 700, useWebWorker: true };
     try {
-      const compressed = await imageCompression(img, options);
+      const compressed = await imageCompression(editedFile, options);
       setPhoto(compressed);
     } catch (err) {
       console.error("Error al comprimir imagen", err);
-      setPhoto(img);
+      setPhoto(editedFile);
     }
+    setEditorFile(null);
+    setFileKey(k=>k+1);
   };
  
   const handleClear = () => {
     setName(''); setCost(0); setLowest_price(0); setList_price(0);
     setProveedor([{name:'',id_supplier:0}]); setCategoria({name:'',id_category:0});
-    setIsOnline(false); setIsDiscontinued(false); setAttributes({}); setPhoto(null); setFileKey(k=>k+1);
+    setIsOnline(false); setIsDiscontinued(false); setAttributes({}); setPhoto(null); setFileKey(k=>k+1); setEditorFile(null);
     setStockRows([]);
     const form = document.querySelector('form'); if(form) form.reset();
   };
@@ -93,7 +111,7 @@ export const NewProduct = ({urlBase}) => {
       // limpiar formulario y archivo
       setName(''); setCost(0); setLowest_price(0); setList_price(0);
       setProveedor([{name:'',id_supplier:0}]); setCategoria({name:'',id_category:0});
-      setIsOnline(false); setIsDiscontinued(false); setAttributes({}); setPhoto(null); setFileKey(k=>k+1);
+      setIsOnline(false); setIsDiscontinued(false); setAttributes({}); setPhoto(null); setFileKey(k=>k+1); setEditorFile(null);
       setStockRows([]);
       // reset inputs no controlados
       const form = document.querySelector('form'); if(form) form.reset();
@@ -166,6 +184,14 @@ export const NewProduct = ({urlBase}) => {
       {/* <ButtonSave titulo={"Crear"} func={handleButton}/> */}
       <h3>Ultimos Creados</h3>
       <TableGet url={`${urlBase}/api/v1/products/latestproducts`} headers={TABLE_HEADERS.products}/>
+      {editorFile && (
+        <ImageEditorModal
+          file={editorFile}
+          title="Editar imagen del producto"
+          onCancel={handleEditorCancel}
+          onConfirm={handleEditorConfirm}
+        />
+      )}
     </>
   );
 };
